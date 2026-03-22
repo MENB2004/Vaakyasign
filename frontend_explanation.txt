@@ -1,0 +1,28 @@
+Bidirectional MSL - Frontend Architecture Explanation
+
+1. Overview
+The frontend of the Bidirectional MSL project is housed primarily in the `msl-app` directory. It is a modern single-page application (SPA) built to provide a bidirectional Indian Sign Language (ISL) translation and visualization platform.
+
+2. Core Technology Stack
+- Framework: React (v19) powered by Vite for fast development and optimized production builds.
+- 3D Rendering: Three.js, React Three Fiber (@react-three/fiber), and React Three Drei (@react-three/drei). These libraries render and animate the 3D sign language avatar directly within the browser.
+- Styling: Tailwind CSS paired with PostCSS for utility-first, responsive styling, and Headless UI for accessible, unstyled UI components.
+- Routing: React Router DOM handles navigation between different functional modules.
+- Networking: Axios is used for asynchronous API communication with the Python backend.
+
+3. Key Features & Pages
+The application is structured into the following main views (`msl-app/src/pages/`):
+- HomePage: The landing interface introducing the platform's capabilities.
+- TextToAnimation: Allows users to input English text (`TextInputForm.jsx`), which the frontend translates into sequential sign language animations performed by the 3D avatar.
+- VideoToText: A module where users can upload videos of sign language (`VideoUploader.jsx`). The video is sent to the backend, and the translated text is shown to the user (`ResultCard.jsx`).
+- ISLSubsetGenerator: An internal tool/page handling dataset generation capabilities.
+
+4. Component Architecture
+The frontend adheres to a highly modular architecture (`msl-app/src/components/`):
+- Avatar System: The heavy lifting for the 3D models is done by `AvatarViewer.jsx`, `SignKitAvatar.jsx`, and `AvatarModelWithFallback.jsx`. They are responsible for loading the `.glb` 3D model, applying lighting/cameras, and binding skeletal animations.
+- Animation Dictionary: The `src/animations/sign-kit/` directory contains hardcoded or predefined bone rotations for specific alphabets (A-Z) and common words (e.g., "HELLO", "THANK_YOU", "PLEASE").
+- Shared UI Elements: Reusable application shell components like `Navbar`, `Footer`, `Spinner`, and `ErrorBoundary` guarantee a consistent user experience.
+- Custom Hooks: Logic is encapsulated in hooks such as `useDarkMode` (for theme toggling) and `useSignKitAnimations` (for orchestrating the playback of complex gesture sequences).
+
+5. Backend Integration
+The frontend acts as the user-facing presentation layer, relying on functions grouped in `src/utils/api.js` to communicate with the FastAPI backend. For example, when a user requests a Text-to-Sign translation, the frontend queries the backend for the mapped ISL glosses, retrieves the corresponding animation definitions, and plots them onto the 3D avatar timeline.
