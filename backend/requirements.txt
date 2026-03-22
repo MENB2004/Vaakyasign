@@ -1,0 +1,13 @@
+fastapi==0.100.0
+uvicorn[standard]==0.22.0
+python-multipart==0.0.6
+pydantic==1.10.12
+aiofiles==23.1.0
+python-dotenv==1.0.0
+requests==2.32.0
+torch
+torchvision
+numpy
+opencv-python
+tqdm
+deep-translator

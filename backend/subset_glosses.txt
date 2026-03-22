@@ -1,0 +1,14 @@
+HELLO
+THANK_YOU
+YES
+NO
+HELP
+GOOD
+BAD
+PLEASE
+SORRY
+are you free today
+can i help you
+bring water for me
+This place is beautiful
+He is going into the room

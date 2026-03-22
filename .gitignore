@@ -1,0 +1,47 @@
+# ========================
+# Global Ignores
+# ========================
+node_modules/
+dist/
+.DS_Store
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.venv/
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ========================
+# backend
+# ========================
+backend/.static/assets/
+
+# ========================
+# msl-app
+# ========================
+msl-app/public/
+msl-app/sample_avatar.glb
+
+# ========================
+# Sign-Kit/client
+# ========================
+Sign-Kit/client/.pnp/
+Sign-Kit/client/.pnp.js
+Sign-Kit/client/coverage/
+Sign-Kit/client/build/
+
+# Large Data & Models
+backend/data/
+backend/models/
+*.mp4
+*.pth
+*.zip
+
+
+# Secrets
+token.txt
+admin_key.txt
+.env
+
